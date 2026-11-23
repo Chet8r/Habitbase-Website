@@ -44,6 +44,15 @@ export const pages: PageMeta[] = [
     indexable: true,
   },
   {
+    // Every cup's invite link, /c/CODE, gets this one page (vercel.json).
+    path: "/c",
+    file: "c.html",
+    title: "Join my Step Cup – HabitBase",
+    description:
+      "Each day is a race to walk the most, with your steps from Apple Health. Get HabitBase on iPhone to join.",
+    indexable: false,
+  },
+  {
     path: "/404",
     file: "404.html",
     title: "Page not found – HabitBase",
@@ -53,9 +62,11 @@ export const pages: PageMeta[] = [
 ];
 
 const notFound = pages.find((p) => p.file === "404.html")!;
+const invite = pages.find((p) => p.file === "c.html")!;
 
 export function pageFor(pathname: string): PageMeta {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  if (path === "/c" || path.startsWith("/c/")) return invite;
   return pages.find((p) => p.indexable && p.path === path) ?? notFound;
 }
 

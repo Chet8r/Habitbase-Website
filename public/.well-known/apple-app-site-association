@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["NB372XV6Z5.com.chet8r.habitbase"],
+        "components": [
+          { "/": "/c/*", "comment": "A cup's invite link opens the app where it's installed." }
+        ]
+      }
+    ]
+  }
+}
