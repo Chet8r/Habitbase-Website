@@ -1,8 +1,8 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useParams } from "react-router-dom";
 import appIcon from "../assets/App Icon.png?icon";
+import appStoreBadge from "../assets/app-store-badge.svg";
 import { APP_STORE_URL } from "../seo";
-import { AppStoreIcon } from "./HomePage";
 import { appUrl, copyInvite, inviteCodeOf, previewInvite, type InvitePreview } from "../invite";
 
 const noChanges = () => () => undefined;
@@ -22,9 +22,9 @@ const isIPhone = () =>
   (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 
 // A cup's invite link, /c/CODE, where it doesn't open the app: who sent it and
-// what it is, then the App Store, which copies the link on the way for the
-// app's Paste, or the app itself if it's there. Built once without a code
-// (scripts/prerender.mjs), so the code is read once it's in the browser.
+// what it is, then Apple's App Store badge, which copies the link on the way
+// for the app's Paste, or the app itself if it's there. Built once without a
+// code (scripts/prerender.mjs), so the code is read once it's in the browser.
 export function InvitePage() {
   const { code: param } = useParams();
   const inBrowser = useInBrowser();
@@ -79,31 +79,29 @@ export function InvitePage() {
             : "Each day is a race to walk the most, with your steps from Apple Health. HabitBase is free on iPhone."}
       </p>
 
-      <div className="invite-actions">
-        <a
-          className="btn-primary"
-          href={APP_STORE_URL}
-          target="_blank"
-          rel="noreferrer"
-          onClick={() => {
-            if (works && code) copyInvite(code);
-          }}
-        >
-          <AppStoreIcon />
-          Get HabitBase
-        </a>
-        {works && code && onIPhone ? (
-          <a className="btn-secondary" href={appUrl(code)}>
-            Open HabitBase
-          </a>
-        ) : null}
-      </div>
+      {/* Apple's own badge, as they supply it (App Store marketing guidelines). */}
+      <a
+        className="app-store-badge"
+        href={APP_STORE_URL}
+        target="_blank"
+        rel="noreferrer"
+        onClick={() => {
+          if (works && code) copyInvite(code);
+        }}
+      >
+        <img src={appStoreBadge} alt="Download on the App Store" width={144} height={48} />
+      </a>
 
       {works ? (
         <p className="invite-note">
           {onIPhone
-            ? "Got HabitBase already? Tap Open HabitBase. New to it? Once it's installed, tap Paste on its first screen."
+            ? "Once it's installed, open HabitBase and tap Paste to join."
             : "HabitBase is on iPhone. Open this link on your iPhone to join."}
+        </p>
+      ) : null}
+      {works && code && onIPhone ? (
+        <p className="invite-note">
+          Already have the app? <a href={appUrl(code)}>Open in HabitBase</a>
         </p>
       ) : null}
     </main>

@@ -570,28 +570,17 @@ button.phone-frame--clickable:focus-visible {
 /* A cup's invite link: the app, then what's sent, then the way in. */
 .invite-page .hero-identity { margin-bottom: 32px; }
 
-.invite-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 24px;
-  margin-bottom: 20px;
+/* Apple's badge as they supply it: nothing of ours on it (no hover, border or
+   fill), and at least a quarter of its height clear around it. */
+.app-store-badge {
+  display: inline-block;
+  margin: 28px 0 16px;
 }
-
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  background: var(--surface);
-  color: var(--text);
-  font-size: 14px;
-  font-weight: 600;
-  padding: 13px 24px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  text-decoration: none;
-  transition: opacity 0.15s, transform 0.15s;
+.app-store-badge img {
+  display: block;
+  height: 48px;
+  width: auto;
 }
-.btn-secondary:hover { opacity: 0.8; transform: translateY(-1px); }
 
 .inner-page p.invite-note {
   font-size: 13px;
