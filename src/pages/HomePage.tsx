@@ -5,7 +5,6 @@ import screenLevels from "../assets/Simulator App Screens/Screenshot iPhone 17 P
 import screenStartSmall from "../assets/Simulator App Screens/Screenshot iPhone 17 Pro 16-11-2026 at 16.45.17.png?screenshot";
 import screenHome from "../assets/Simulator App Screens/Screenshot iPhone 17 Pro 16-11-2026 at 16.41.27.png?screenshot";
 import screenDetail from "../assets/Simulator App Screens/Screenshot iPhone 17 Pro 16-11-2026 at 16.48.31.png?screenshot";
-import screenTimebox from "../assets/Simulator App Screens/Screenshot iPhone 17 Pro 16-11-2026 at 14.44.46.png?screenshot";
 import screenAllDone from "../assets/Simulator App Screens/img2.png?screenshot";
 import screenCircle from "../assets/Simulator App Screens/Screenshot iPhone 17 Pro 16-11-2026 at 16.35.04.png?screenshot";
 import screenConsistencyCup from "../assets/Simulator App Screens/Screenshot iPhone 17 Pro 16-11-2026 at 15.11.42.png?screenshot";
@@ -15,7 +14,6 @@ import appStore2 from "../assets/AppStore  App Screenshots/02.png?screenshot";
 import appStore3 from "../assets/AppStore  App Screenshots/03.png?screenshot";
 import appStore4 from "../assets/AppStore  App Screenshots/04.png?screenshot";
 import appStore5 from "../assets/AppStore  App Screenshots/05.png?screenshot";
-import appStore6 from "../assets/AppStore  App Screenshots/06.png?screenshot";
 import appStore7 from "../assets/AppStore  App Screenshots/07.png?screenshot";
 import appStore8 from "../assets/AppStore  App Screenshots/08.png?screenshot";
 
@@ -64,7 +62,6 @@ export function HomePage() {
     { image: appStore3, alt: "One slip won't undo you" },
     { image: appStore4, alt: "Compete with friends in a Consistency Cup" },
     { image: appStore5, alt: "Every habit, one clean screen" },
-    { image: appStore6, alt: "Timebox your day" },
     { image: appStore7, alt: "Race your friends in a Step Cup" },
     { image: appStore8, alt: "Share your wins with your Circle" },
   ];
@@ -73,7 +70,6 @@ export function HomePage() {
     { image: screenStartSmall, alt: "Choosing a smaller version of a habit" },
     { image: screenHome, alt: "HabitBase daily habit list" },
     { image: screenDetail, alt: "Habit detail with slip buffer and calendar" },
-    { image: screenTimebox, alt: "Timebox day planner" },
     { image: screenAllDone, alt: "All-done card with today's habits" },
     { image: screenCircle, alt: "Milestone post in the Circle feed" },
     { image: screenConsistencyCup, alt: "Consistency Cup podium" },
@@ -245,34 +241,9 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ── TIMEBOX ── */}
+      {/* ── CELEBRATIONS ── */}
       <section className="feature-section">
         <div className="feature-section-inner reverse">
-          <div className="feature-copy">
-            <p className="eyebrow">Timebox</p>
-            <h2>Give every habit<br />its time.</h2>
-            <p>Drag today's habits and tasks onto a timeline to plan your day. HabitBase nudges you when each block starts, and ticking off a habit's block checks the habit in.</p>
-            <p>Jot tasks in the brain dump as they come to you, then drop them into a time when you're ready. With Pro, it syncs with your Apple Reminders too.</p>
-            <ul className="feature-list">
-              <li><span className="check">✓</span> Drag-and-drop day timeline</li>
-              <li><span className="check">✓</span> A nudge when each block starts</li>
-              <li><span className="check">✓</span> Daily planning reminder</li>
-              <li><span className="check">✓</span> Brain dump inbox for tasks</li>
-            </ul>
-          </div>
-          <div className="feature-visual">
-            <PhoneFrame
-              image={screenTimebox}
-              alt="Timebox day planner"
-              onOpen={() => setLightboxIdx(featureOffset + 4)}
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* ── CELEBRATIONS ── */}
-      <section className="feature-section feature-section--tinted">
-        <div className="feature-section-inner">
           <div className="feature-copy">
             <p className="eyebrow">Celebrations</p>
             <h2>Momentum you<br />can feel.</h2>
@@ -289,15 +260,15 @@ export function HomePage() {
             <PhoneFrame
               image={screenAllDone}
               alt="All-done card with today's habits"
-              onOpen={() => setLightboxIdx(featureOffset + 5)}
+              onOpen={() => setLightboxIdx(featureOffset + 4)}
             />
           </div>
         </div>
       </section>
 
       {/* ── CIRCLE ── */}
-      <section className="feature-section">
-        <div className="feature-section-inner reverse">
+      <section className="feature-section feature-section--tinted">
+        <div className="feature-section-inner">
           <div className="feature-copy">
             <p className="eyebrow">Circle</p>
             <h2>Share your wins<br />with friends.</h2>
@@ -314,20 +285,20 @@ export function HomePage() {
             <PhoneFrame
               image={screenCircle}
               alt="Milestone post in the Circle feed"
-              onOpen={() => setLightboxIdx(featureOffset + 6)}
+              onOpen={() => setLightboxIdx(featureOffset + 5)}
             />
           </div>
         </div>
       </section>
 
       {/* ── CONSISTENCY CUP ── */}
-      <section className="feature-section feature-section--tinted">
-        <div className="feature-section-inner">
+      <section className="feature-section">
+        <div className="feature-section-inner reverse">
           <div className="feature-copy">
             <p className="eyebrow">Consistency Cup</p>
             <h2>Who's the most<br />consistent?</h2>
             <p>Start a Cup with friends and each keep a habit you share, on its own schedule. The podium ranks everyone by how reliably they show up, not by who does the most.</p>
-            <p>See who's done theirs today and follow everyone's days on the calendar. You pick the dates, up to 90 days, for up to 10 people.</p>
+            <p>See who's done theirs today and follow everyone's days on the calendar. You pick the dates, up to 90 days, or make it monthly and a new Cup starts by itself each month. Up to 10 people can take part.</p>
             <ul className="feature-list">
               <li><span className="check">✓</span> Everyone keeps their own habit</li>
               <li><span className="check">✓</span> Live podium by completion rate</li>
@@ -339,20 +310,20 @@ export function HomePage() {
             <PhoneFrame
               image={screenConsistencyCup}
               alt="Consistency Cup podium"
-              onOpen={() => setLightboxIdx(featureOffset + 7)}
+              onOpen={() => setLightboxIdx(featureOffset + 6)}
             />
           </div>
         </div>
       </section>
 
       {/* ── STEP CUP ── */}
-      <section className="feature-section">
-        <div className="feature-section-inner reverse">
+      <section className="feature-section feature-section--tinted">
+        <div className="feature-section-inner">
           <div className="feature-copy">
             <p className="eyebrow">Step Cup</p>
             <h2>Race your friends<br />every day.</h2>
             <p>A daily step race with friends, using Apple Health. Walk the most before the race ends and you win that day's cup.</p>
-            <p>Weekly and monthly winners keep the bigger race going. HabitBase only reads your step count, and never writes to Apple Health.</p>
+            <p>Weekly and monthly winners keep the bigger race going. Give your Cup a name and invite friends with a link. HabitBase only reads your step count, and never writes to Apple Health.</p>
             <ul className="feature-list">
               <li><span className="check">✓</span> A new race every day</li>
               <li><span className="check">✓</span> Weekly and monthly winners</li>
@@ -364,7 +335,7 @@ export function HomePage() {
             <PhoneFrame
               image={screenStepCup}
               alt="Step Cup daily race"
-              onOpen={() => setLightboxIdx(featureOffset + 8)}
+              onOpen={() => setLightboxIdx(featureOffset + 7)}
             />
           </div>
         </div>
@@ -420,7 +391,7 @@ export function HomePage() {
               <ul className="pricing-list">
                 <li>Up to 3 active habits</li>
                 <li>Full 8-level progression</li>
-                <li>Timebox, reminders and Holiday Mode</li>
+                <li>Reminders and Holiday Mode</li>
                 <li>Circle, and join any Cup</li>
                 <li>Start 1 Cup at a time</li>
                 <li>iCloud backup</li>
@@ -438,11 +409,11 @@ export function HomePage() {
               <ul className="pricing-list">
                 <li>Unlimited habits</li>
                 <li>Weekly, monthly and yearly Habit Stats</li>
-                <li>Apple Reminders sync</li>
                 <li>Start as many Cups as you like</li>
+                <li>Past Step Cup results</li>
               </ul>
               <div className="pricing-alts">
-                <span>£24.99 / year</span>
+                <span>£19.99 / year</span>
                 <span>·</span>
                 <span>£59.99 lifetime</span>
               </div>

@@ -12,14 +12,11 @@ const sections: { title: string; body: ReactNode }[] = [
     body: (
       <>
         <p>
-          Your habits, check-ins, schedules, reminders, Timebox plans, brain dump and settings are stored on your phone. We don't receive them, except what you choose to share in Circle (see below). You don't need an account for any of this.
+          Your habits, check-ins, schedules, reminders and settings are stored on your phone. We don't receive them, except what you choose to share in Circle (see below). You don't need an account for any of this.
         </p>
         <ul>
           <li>
-            Apple Reminders. If you turn on Reminders sync, HabitBase reads and updates the reminder lists you choose, on your phone. Your reminders are never sent to us.
-          </li>
-          <li>
-            iCloud backup. If you turn it on, your habits are saved to your own iCloud account. We can't see it.
+            iCloud backup. If you're signed in to iCloud, HabitBase backs up your habits to your own iCloud account every day. We can't see it.
           </li>
         </ul>
       </>
@@ -70,10 +67,15 @@ const sections: { title: string; body: ReactNode }[] = [
           <li>
             In a Consistency Cup, everyone in it sees your name, photo, the habit you picked and its schedule, and which days you did it between the Cup's dates.
           </li>
-          <li>In a Step Cup, everyone in it sees your daily step count.</li>
+          <li>
+            In a Step Cup, everyone in it sees your steps for each day, and your totals for each week and month. Its creator can give it a name, which everyone in it sees.
+          </li>
+          <li>
+            A Step Cup's creator can share an invite link. Anyone who opens it sees the creator's name, that it's a Step Cup, when each day's race ends and how many people are in it. If you ask to join and you're not the creator's friend, you also send them a friend request.
+          </li>
         </ul>
         <p>
-          Steps come from Apple Health, only with your permission. We read only your step count, and only for the Step Cups you're in. HabitBase never writes to Apple Health. Health data is never used for advertising or marketing, never sold, and never stored in iCloud.
+          Steps come from Apple Health, only with your permission. We read only your step count, and only for the Step Cups you're in. While you're in one, iOS may wake HabitBase about once an hour, even when it's closed, to send your latest steps. This stops when you're in no Step Cup or you sign out. HabitBase never writes to Apple Health. Health data is never used for advertising or marketing, never sold, and never stored in iCloud.
         </p>
       </>
     ),
@@ -82,7 +84,7 @@ const sections: { title: string; body: ReactNode }[] = [
     title: "Notifications",
     body: (
       <p>
-        Habit reminders are scheduled on your phone. For Circle notifications (friend requests, reactions, Cup results), we store your device's push token and time zone. These notifications are sent through Expo's push service and Apple's Push Notification service.
+        Habit reminders are scheduled on your phone. For Circle notifications, such as friend requests, reactions and Cup updates, we store your device's push token and time zone. These notifications are sent through Expo's push service and Apple's Push Notification service.
       </p>
     ),
   },
@@ -215,7 +217,7 @@ export function PrivacyPage() {
 
       <h1>Privacy Policy</h1>
       <div className="policy-intro">
-        <p className="page-meta">Last updated: November 13, 2026</p>
+        <p className="page-meta">Last updated: December 7, 2026</p>
 
         <p>
           HabitBase is built and maintained by Chetan Rajesh. This policy explains what stays on your phone, what goes to our servers and other services, and what you can do about it. If you have a question, email {email}.
